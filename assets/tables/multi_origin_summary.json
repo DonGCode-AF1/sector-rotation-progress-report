@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "data_start": "2015-08-04",
+  "data_end": "2026-06-18",
+  "fixed_origin_boundaries": [
+    "2021-01-01",
+    "2022-01-01",
+    "2023-01-01",
+    "2024-01-01",
+    "2025-01-01"
+  ],
+  "origins": 5,
+  "metric_rows": 10,
+  "audit_rows": 5
+}

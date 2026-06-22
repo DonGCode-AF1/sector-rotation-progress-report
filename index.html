@@ -205,7 +205,7 @@ window.Quarto = {
   <li><a href="#训练窗口方向一致强度并不稳定" id="toc-训练窗口方向一致强度并不稳定" class="nav-link" data-scroll-target="#训练窗口方向一致强度并不稳定">训练窗口：方向一致，强度并不稳定</a></li>
   <li><a href="#调仓频率月频不是模型学出来的但更匹配当前证据" id="toc-调仓频率月频不是模型学出来的但更匹配当前证据" class="nav-link" data-scroll-target="#调仓频率月频不是模型学出来的但更匹配当前证据">调仓频率：月频不是模型学出来的，但更匹配当前证据</a></li>
   <li><a href="#成本结论对-030bp-有一定韧性" id="toc-成本结论对-030bp-有一定韧性" class="nav-link" data-scroll-target="#成本结论对-030bp-有一定韧性">成本：结论对 0–30bp 有一定韧性</a></li>
-  <li><a href="#年固定起点降低持续重训依赖但仍是事后检验" id="toc-年固定起点降低持续重训依赖但仍是事后检验" class="nav-link" data-scroll-target="#年固定起点降低持续重训依赖但仍是事后检验">2023 年固定起点：降低持续重训依赖，但仍是事后检验</a></li>
+  <li><a href="#多起点固定参数2023-不再是唯一切点" id="toc-多起点固定参数2023-不再是唯一切点" class="nav-link" data-scroll-target="#多起点固定参数2023-不再是唯一切点">多起点固定参数：2023 不再是唯一切点</a></li>
   <li><a href="#量价扩展尚未满足进入主策略的标准" id="toc-量价扩展尚未满足进入主策略的标准" class="nav-link" data-scroll-target="#量价扩展尚未满足进入主策略的标准">量价扩展：尚未满足进入主策略的标准</a></li>
   <li><a href="#市场状态与行业贡献结果存在集中风险" id="toc-市场状态与行业贡献结果存在集中风险" class="nav-link" data-scroll-target="#市场状态与行业贡献结果存在集中风险">市场状态与行业贡献：结果存在集中风险</a></li>
   <li><a href="#细分行业验证108-天不足以得出结论" id="toc-细分行业验证108-天不足以得出结论" class="nav-link" data-scroll-target="#细分行业验证108-天不足以得出结论">细分行业验证：108 天不足以得出结论</a></li>
@@ -415,7 +415,7 @@ window.Quarto = {
 <li>主窗口：滚动 8 年；稳健性窗口为滚动 5 年与扩展窗口；</li>
 <li>调仓日：月末为冻结基线；</li>
 <li>标签清理：信号日尚未结束的未来收益标签不得进入训练；</li>
-<li>额外检验：只用 2022-12-30 前已完成标签拟合一次，2023 年后锁定系数。</li>
+<li>额外检验：在 2021–2025 五个年初分别拟合一次，节点后锁定系数，不再重训。</li>
 </ul>
 </section>
 <section id="中国交易规则与成本" class="level2">
@@ -656,15 +656,81 @@ window.Quarto = {
 </ul>
 <p>成本敏感性没有推翻月频结果，但该模型仍未包括所有真实冲击：停牌、涨跌停、尾盘流动性、跟踪误差和大额交易容量都可能使实际结果更弱。</p>
 </section>
-<section id="年固定起点降低持续重训依赖但仍是事后检验" class="level1">
-<h1>2023 年固定起点：降低持续重训依赖，但仍是事后检验</h1>
+<section id="多起点固定参数2023-不再是唯一切点" class="level1">
+<h1>多起点固定参数：2023 不再是唯一切点</h1>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="assets/figures/fixed_origin_2023_equity.png" class="img-fluid figure-img" alt="2023年固定起点检验净值"></p>
-<figcaption>只使用 2022-12-30 前已结束标签拟合一次 Ridge，随后锁定系数。</figcaption>
+<p><img src="assets/figures/multi_origin_12m_equity.png" class="img-fluid figure-img" alt="2021至2025多起点固定参数十二个月检验"></p>
+<figcaption>每个起点只使用节点前已结束的 21 日标签拟合一次 Ridge，然后固定系数检验未来 12 个月。</figcaption>
 </figure>
 </div>
-<p>原五因子固定模型在 2023-01-04 至 2026-06-18 的 CAGR 为 <strong>21.66%</strong>、Sharpe 为 <strong>1.08</strong>、最大回撤为 <strong>-14.58%</strong>。它支持“结果不完全依赖 2023 年后的持续重训”，但这段数据已经在研究过程中被查看，因此仍不能称为独立冻结样本。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>起点</th>
+<th style="text-align: right;">首年 CAGR</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">最大回撤</th>
+<th style="text-align: right;">沪深300 CAGR</th>
+<th style="text-align: right;">年化差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2021</td>
+<td style="text-align: right;">34.43%</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">-13.74%</td>
+<td style="text-align: right;">-5.09%</td>
+<td style="text-align: right;">+39.52%</td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td style="text-align: right;">-8.05%</td>
+<td style="text-align: right;">-0.13</td>
+<td style="text-align: right;">-21.87%</td>
+<td style="text-align: right;">-20.81%</td>
+<td style="text-align: right;">+12.76%</td>
+</tr>
+<tr class="odd">
+<td>2023</td>
+<td style="text-align: right;">4.22%</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">-12.83%</td>
+<td style="text-align: right;">-11.14%</td>
+<td style="text-align: right;">+15.35%</td>
+</tr>
+<tr class="even">
+<td>2024</td>
+<td style="text-align: right;">37.03%</td>
+<td style="text-align: right;">1.44</td>
+<td style="text-align: right;">-11.92%</td>
+<td style="text-align: right;">20.29%</td>
+<td style="text-align: right;">+16.74%</td>
+</tr>
+<tr class="odd">
+<td>2025</td>
+<td style="text-align: right;">8.71%</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">-13.35%</td>
+<td style="text-align: right;">25.58%</td>
+<td style="text-align: right;">-16.86%</td>
+</tr>
+</tbody>
+</table>
+<p>等长 12 个月窗口中，策略绝对收益为正 <strong>4/5</strong>，跑赢沪深300为 <strong>4/5</strong>；中位 CAGR 为 <strong>8.71%</strong>，中位 Sharpe 为 <strong>0.57</strong>。但 2022 年绝对亏损，2025 年显著跑输基准，因此不能宣称固定参数在所有时点都有效。</p>
+<p>原先报告的“2023 起点至 2026 年 CAGR 21.66%”属于完整尾部窗口；其首个 12 个月实际只有 4.22%。完整尾部窗口互相重叠、样本长度不同，只能辅助判断长期持续重训依赖，不适合计算独立胜率。</p>
+<details>
+<summary>
+查看各起点后全部剩余区间
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/multi_origin_full_tail_equity.png" class="img-fluid figure-img" alt="多起点固定参数完整尾部检验"></p>
+<figcaption>多起点固定参数的完整尾部净值。</figcaption>
+</figure>
+</div>
+</details>
 </section>
 <section id="量价扩展尚未满足进入主策略的标准" class="level1">
 <h1>量价扩展：尚未满足进入主策略的标准</h1>
@@ -856,7 +922,7 @@ window.Quarto = {
 <h1>完整图表库</h1>
 <p>下列图表保留了探索过程，适合协作者核查不同分支。正文结论只引用其中通过相应口径检查的部分。</p>
 <div class="figure-gallery">
-<p><img src="assets/figures/original_models_equity.png" class="img-fluid" alt="原始模型比较"> <img src="assets/figures/training_windows_equity.png" class="img-fluid" alt="训练窗口比较"> <img src="assets/figures/factor_specs_equity.png" class="img-fluid" alt="因子规格总比较"> <img src="assets/figures/factor_specs_rolling_5y_equity.png" class="img-fluid" alt="滚动 5 年因子规格"> <img src="assets/figures/factor_specs_rolling_8y_equity.png" class="img-fluid" alt="滚动 8 年因子规格"> <img src="assets/figures/factor_specs_expanding_equity.png" class="img-fluid" alt="扩展窗口因子规格"> <img src="assets/figures/component_ablation_equity.png" class="img-fluid" alt="组件拆解"> <img src="assets/figures/frequency_equity_15bp.png" class="img-fluid" alt="调仓频率"> <img src="assets/figures/monthly_cost_equity.png" class="img-fluid" alt="成本敏感性"> <img src="assets/figures/fixed_origin_2023_equity.png" class="img-fluid" alt="固定起点"> <img src="assets/figures/fine_sector_equity.png" class="img-fluid" alt="细分行业"></p>
+<p><img src="assets/figures/original_models_equity.png" class="img-fluid" alt="原始模型比较"> <img src="assets/figures/training_windows_equity.png" class="img-fluid" alt="训练窗口比较"> <img src="assets/figures/factor_specs_equity.png" class="img-fluid" alt="因子规格总比较"> <img src="assets/figures/factor_specs_rolling_5y_equity.png" class="img-fluid" alt="滚动 5 年因子规格"> <img src="assets/figures/factor_specs_rolling_8y_equity.png" class="img-fluid" alt="滚动 8 年因子规格"> <img src="assets/figures/factor_specs_expanding_equity.png" class="img-fluid" alt="扩展窗口因子规格"> <img src="assets/figures/component_ablation_equity.png" class="img-fluid" alt="组件拆解"> <img src="assets/figures/frequency_equity_15bp.png" class="img-fluid" alt="调仓频率"> <img src="assets/figures/monthly_cost_equity.png" class="img-fluid" alt="成本敏感性"> <img src="assets/figures/multi_origin_12m_equity.png" class="img-fluid" alt="多起点的十二个月检验"> <img src="assets/figures/multi_origin_full_tail_equity.png" class="img-fluid" alt="多起点的完整尾部检验"> <img src="assets/figures/fine_sector_equity.png" class="img-fluid" alt="细分行业"></p>
 </div>
 </section>
 <section id="可下载审计材料" class="level1">
@@ -870,7 +936,10 @@ window.Quarto = {
 <li><a href="assets/tables/factor_incremental_tests.csv">量价因子增量检验</a></li>
 <li><a href="assets/tables/regime_metrics.csv">市场状态表现</a></li>
 <li><a href="assets/tables/industry_contribution.csv">行业贡献</a></li>
-<li><a href="assets/tables/fixed_origin_2023_validation.csv">2023 固定起点</a></li>
+<li><a href="assets/tables/multi_origin_validation.csv">多起点绩效</a></li>
+<li><a href="assets/tables/multi_origin_training_audit.csv">多起点训练与系数审计</a></li>
+<li><a href="assets/tables/multi_origin_daily_returns.csv">多起点日收益</a></li>
+<li><a href="assets/tables/multi_origin_summary.json">多起点运行摘要</a></li>
 <li><a href="assets/tables/fine_sector_validation.csv">细分行业验证</a></li>
 <li><a href="assets/tables/coefficient_stability.csv">系数稳定性</a></li>
 <li><a href="assets/tables/baseline_trade_log.csv">完整交易流水</a></li>
@@ -1451,7 +1520,7 @@ window.Quarto = {
 <span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>主窗口：滚动 8 年；稳健性窗口为滚动 5 年与扩展窗口；</span>
 <span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>调仓日：月末为冻结基线；</span>
 <span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>标签清理：信号日尚未结束的未来收益标签不得进入训练；</span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>额外检验：只用 2022-12-30 前已完成标签拟合一次，2023 年后锁定系数。</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>额外检验：在 2021–2025 五个年初分别拟合一次，节点后锁定系数，不再重训。</span>
 <span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 中国交易规则与成本</span></span>
 <span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
@@ -1527,137 +1596,157 @@ window.Quarto = {
 <span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>成本敏感性没有推翻月频结果，但该模型仍未包括所有真实冲击：停牌、涨跌停、尾盘流动性、跟踪误差和大额交易容量都可能使实际结果更弱。</span>
 <span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="fu"># 2023 年固定起点：降低持续重训依赖，但仍是事后检验</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="fu"># 多起点固定参数：2023 不再是唯一切点</span></span>
 <span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="al">![只使用 2022-12-30 前已结束标签拟合一次 Ridge，随后锁定系数。](assets/figures/fixed_origin_2023_equity.png)</span>{fig-alt="2023年固定起点检验净值"}</span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="al">![每个起点只使用节点前已结束的 21 日标签拟合一次 Ridge，然后固定系数检验未来 12 个月。](assets/figures/multi_origin_12m_equity.png)</span>{fig-alt="2021至2025多起点固定参数十二个月检验"}</span>
 <span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>原五因子固定模型在 2023-01-04 至 2026-06-18 的 CAGR 为 **21.66%**、Sharpe 为 **1.08**、最大回撤为 **-14.58%**。它支持“结果不完全依赖 2023 年后的持续重训”，但这段数据已经在研究过程中被查看，因此仍不能称为独立冻结样本。</span>
-<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="fu"># 量价扩展：尚未满足进入主策略的标准</span></span>
-<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="al">![四种因子规格在主 8 年训练窗口下的净值。](assets/figures/factor_specs_equity.png)</span>{fig-alt="量价因子规格净值比较"}</span>
-<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>成交额加速度与量价确认在部分窗口改善了结果，但并未在滚动 5 年、滚动 8 年和扩展窗口中方向一致；8 年窗口中完整量价版本还把年化总权重交易量从 6.66 提高到 7.63。按照预注册标准，它们只能保留为状态依赖候选，不能进入当前主策略。</span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 起点 <span class="pp">|</span> 首年 CAGR <span class="pp">|</span> Sharpe <span class="pp">|</span> 最大回撤 <span class="pp">|</span> 沪深300 CAGR <span class="pp">|</span> 年化差 <span class="pp">|</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---:|---:|---:|---:|</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2021 <span class="pp">|</span> 34.43% <span class="pp">|</span> 1.46 <span class="pp">|</span> -13.74% <span class="pp">|</span> -5.09% <span class="pp">|</span> +39.52% <span class="pp">|</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2022 <span class="pp">|</span> -8.05% <span class="pp">|</span> -0.13 <span class="pp">|</span> -21.87% <span class="pp">|</span> -20.81% <span class="pp">|</span> +12.76% <span class="pp">|</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2023 <span class="pp">|</span> 4.22% <span class="pp">|</span> 0.34 <span class="pp">|</span> -12.83% <span class="pp">|</span> -11.14% <span class="pp">|</span> +15.35% <span class="pp">|</span></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2024 <span class="pp">|</span> 37.03% <span class="pp">|</span> 1.44 <span class="pp">|</span> -11.92% <span class="pp">|</span> 20.29% <span class="pp">|</span> +16.74% <span class="pp">|</span></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2025 <span class="pp">|</span> 8.71% <span class="pp">|</span> 0.57 <span class="pp">|</span> -13.35% <span class="pp">|</span> 25.58% <span class="pp">|</span> -16.86% <span class="pp">|</span></span>
 <span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>查看不同训练方式下的因子规格图<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
-<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>等长 12 个月窗口中，策略绝对收益为正 **4/5**，跑赢沪深300为 **4/5**；中位 CAGR 为 **8.71%**，中位 Sharpe 为 **0.57**。但 2022 年绝对亏损，2025 年显著跑输基准，因此不能宣称固定参数在所有时点都有效。</span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>原先报告的“2023 起点至 2026 年 CAGR 21.66%”属于完整尾部窗口；其首个 12 个月实际只有 4.22%。完整尾部窗口互相重叠、样本长度不同，只能辅助判断长期持续重训依赖，不适合计算独立胜率。</span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>查看各起点后全部剩余区间<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
 <span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口](assets/figures/factor_specs_expanding_equity.png)</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="al">![多起点固定参数的完整尾部净值。](assets/figures/multi_origin_full_tail_equity.png)</span>{fig-alt="多起点固定参数完整尾部检验"}</span>
 <span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="fu"># 市场状态与行业贡献：结果存在集中风险</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="fu"># 量价扩展：尚未满足进入主策略的标准</span></span>
 <span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>按 510300 的 200 日均线与 63 日收益事后划分，完整基线在牛、熊、震荡状态的 Sharpe 分别约为 **0.75、0.92、1.29**，相对 510300 的年化日均超额换算均为正。但这是事后归因，不能解释为策略能够提前识别市场状态。</span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="al">![四种因子规格在主 8 年训练窗口下的净值。](assets/figures/factor_specs_equity.png)</span>{fig-alt="量价因子规格净值比较"}</span>
 <span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>行业贡献显示能源 ETF 贡献约 **47.96%** 的算法收益，超过预设 35% 警戒线。即使总净值较好，这一集中度也降低了“广泛行业轮动能力”的可信度。前瞻期需要同时监控行业贡献和权重集中，而不是只看组合收益。</span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>成交额加速度与量价确认在部分窗口改善了结果，但并未在滚动 5 年、滚动 8 年和扩展窗口中方向一致；8 年窗口中完整量价版本还把年化总权重交易量从 6.66 提高到 7.63。按照预注册标准，它们只能保留为状态依赖候选，不能进入当前主策略。</span>
 <span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="fu"># 细分行业验证：108 天不足以得出结论</span></span>
-<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="al">![14 类细分行业版本的短样本净值。](assets/figures/fine_sector_equity.png)</span>{fig-alt="细分行业短样本验证净值"}</span>
-<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>14 类数据全部成功获取，但共同样本从 2020-12-29 才开始。经过 5 年训练后，评价窗口只有 2026 年的 108 个交易日：原五因子版本 Sharpe 为 -0.95，量价版本为 0.64。样本太短且已经被查看，这两个数字都不应被用于选择模型。</span>
-<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="fu"># 综合比较面板</span></span>
-<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口、因子扩展、组件拆解、频率、成本与固定起点的统一比较。](assets/figures/comparison_dashboard.png)</span>{fig-alt="中国板块轮动全部预注册尝试比较面板"}</span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>查看不同训练方式下的因子规格图<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口](assets/figures/factor_specs_expanding_equity.png)</span></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="fu"># 过拟合与结论边界</span></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="fu"># 市场状态与行业贡献：结果存在集中风险</span></span>
 <span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已经做的防护</span></span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>按 510300 的 200 日均线与 63 日收益事后划分，完整基线在牛、熊、震荡状态的 Sharpe 分别约为 **0.75、0.92、1.29**，相对 510300 的年化日均超额换算均为正。但这是事后归因，不能解释为策略能够提前识别市场状态。</span>
 <span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>所有滚动特征只使用信号日及以前数据；</span>
-<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一交易日收盘执行并检查 T+1；</span>
-<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>清除尚未结束的重叠标签；</span>
-<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>比较 5 年、8 年与扩展训练窗口；</span>
-<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>同时报告组件、成本、频率、市场状态与细分行业；</span>
-<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>使用固定起点检验持续重训依赖；</span>
-<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>保留不改善或不复现的结果。</span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a>行业贡献显示能源 ETF 贡献约 **47.96%** 的算法收益，超过预设 35% 警戒线。即使总净值较好，这一集中度也降低了“广泛行业轮动能力”的可信度。前瞻期需要同时监控行业贡献和权重集中，而不是只看组合收益。</span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="fu"># 细分行业验证：108 天不足以得出结论</span></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="al">![14 类细分行业版本的短样本净值。](assets/figures/fine_sector_equity.png)</span>{fig-alt="细分行业短样本验证净值"}</span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a>14 类数据全部成功获取，但共同样本从 2020-12-29 才开始。经过 5 年训练后，评价窗口只有 2026 年的 108 个交易日：原五因子版本 Sharpe 为 -0.95，量价版本为 0.64。样本太短且已经被查看，这两个数字都不应被用于选择模型。</span>
 <span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="fu">## 尚未解决的问题</span></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="fu"># 综合比较面板</span></span>
 <span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2023 年后区间不是未见样本；</span>
-<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>12 个规格的 PBO 约 0.69，继续筛选历史最优会加剧过拟合；</span>
-<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>能源贡献过度集中；</span>
-<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>细分行业样本长度不足；</span>
-<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据源不是严格的商业点时数据库；</span>
-<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前瞻冻结期尚未积累有效观察。</span>
-<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a>::: {.caution}</span>
-<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a>**对协作者的统一口径：** 当前策略已经完成“可运行、可审计、可拆解”的工程验证；历史结果值得继续研究，但不应描述为已经通过独立样本验证的稳定盈利策略。</span>
-<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a><span class="fu"># 示例交易流程</span></span>
-<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>以下为完整基线最初几次调仓。<span class="in">`signal_date`</span> 是生成目标权重的日期，<span class="in">`trade_date_at_close`</span> 是实际模拟成交日期。</span>
-<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 信号日 <span class="pp">|</span> 成交日 <span class="pp">|</span> ETF <span class="pp">|</span> 操作 <span class="pp">|</span> 原权重 <span class="pp">|</span> 目标权重 <span class="pp">|</span></span>
-<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---:|---:|</span></span>
-<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 28.65% <span class="pp">|</span></span>
-<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sz159929 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 36.04% <span class="pp">|</span></span>
-<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh512330 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.31% <span class="pp">|</span></span>
-<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510170 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.46% <span class="pp">|</span></span>
-<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 28.65% <span class="pp">|</span> 36.56% <span class="pp">|</span></span>
-<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sz159929 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 36.04% <span class="pp">|</span> 27.99% <span class="pp">|</span></span>
-<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh512330 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 35.31% <span class="pp">|</span> 0.00% <span class="pp">|</span></span>
-<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">下载完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span>{.download-link}</span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口、因子扩展、组件拆解、频率、成本与固定起点的统一比较。](assets/figures/comparison_dashboard.png)</span>{fig-alt="中国板块轮动全部预注册尝试比较面板"}</span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="fu"># 过拟合与结论边界</span></span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已经做的防护</span></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>所有滚动特征只使用信号日及以前数据；</span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一交易日收盘执行并检查 T+1；</span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>清除尚未结束的重叠标签；</span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>比较 5 年、8 年与扩展训练窗口；</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>同时报告组件、成本、频率、市场状态与细分行业；</span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>使用固定起点检验持续重训依赖；</span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>保留不改善或不复现的结果。</span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a><span class="fu">## 尚未解决的问题</span></span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2023 年后区间不是未见样本；</span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>12 个规格的 PBO 约 0.69，继续筛选历史最优会加剧过拟合；</span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>能源贡献过度集中；</span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>细分行业样本长度不足；</span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据源不是严格的商业点时数据库；</span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前瞻冻结期尚未积累有效观察。</span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a>::: {.caution}</span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a>**对协作者的统一口径：** 当前策略已经完成“可运行、可审计、可拆解”的工程验证；历史结果值得继续研究，但不应描述为已经通过独立样本验证的稳定盈利策略。</span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a><span class="fu"># 当前交付与协作接口</span></span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a><span class="fu"># 示例交易流程</span></span>
 <span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已完成</span></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a>以下为完整基线最初几次调仓。<span class="in">`signal_date`</span> 是生成目标权重的日期，<span class="in">`trade_date_at_close`</span> 是实际模拟成交日期。</span>
 <span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>中国 ETF 数据的双源获取与质量诊断；</span>
-<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>五因子 Ridge、Lasso 与固定复合分数基线；</span>
-<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一收盘、T+1、费用和逐笔交易审计；</span>
-<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>组件拆解、训练窗口、频率、成本、市场状态和固定起点检验；</span>
-<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>两个量价因子的增量测试；</span>
-<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>14 类细分行业数据与短样本验证；</span>
-<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>完整 CSV、图表和运行清单。</span>
-<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="fu">## 下一轮优先级</span></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 信号日 <span class="pp">|</span> 成交日 <span class="pp">|</span> ETF <span class="pp">|</span> 操作 <span class="pp">|</span> 原权重 <span class="pp">|</span> 目标权重 <span class="pp">|</span></span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---:|---:|</span></span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 28.65% <span class="pp">|</span></span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sz159929 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 36.04% <span class="pp">|</span></span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh512330 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.31% <span class="pp">|</span></span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510170 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.46% <span class="pp">|</span></span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 28.65% <span class="pp">|</span> 36.56% <span class="pp">|</span></span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sz159929 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 36.04% <span class="pp">|</span> 27.99% <span class="pp">|</span></span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh512330 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 35.31% <span class="pp">|</span> 0.00% <span class="pp">|</span></span>
 <span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**停止扩张参数网格**，冻结五因子、8 年、月频作为跟踪基线；</span>
-<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>从 2026-07 起积累真正未见的前瞻区间；</span>
-<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>重点监控能源贡献、换手、成本和模型系数漂移；</span>
-<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>为细分行业等待更长评价窗口，不用 108 天结果选模型；</span>
-<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>将旧研究代码以新的实验插件迁入平台前，先做逐项人工审查。</span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">下载完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span>{.download-link}</span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="fu"># 当前交付与协作接口</span></span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已完成</span></span>
 <span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="fu"># 完整图表库</span></span>
-<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>下列图表保留了探索过程，适合协作者核查不同分支。正文结论只引用其中通过相应口径检查的部分。</span>
-<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a>::: {.figure-gallery}</span>
-<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="al">![原始模型比较](assets/figures/original_models_equity.png)</span></span>
-<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口比较](assets/figures/training_windows_equity.png)</span></span>
-<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="al">![因子规格总比较](assets/figures/factor_specs_equity.png)</span></span>
-<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年因子规格](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
-<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年因子规格](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
-<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口因子规格](assets/figures/factor_specs_expanding_equity.png)</span></span>
-<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a><span class="al">![组件拆解](assets/figures/component_ablation_equity.png)</span></span>
-<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a><span class="al">![调仓频率](assets/figures/frequency_equity_15bp.png)</span></span>
-<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="al">![成本敏感性](assets/figures/monthly_cost_equity.png)</span></span>
-<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="al">![固定起点](assets/figures/fixed_origin_2023_equity.png)</span></span>
-<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a><span class="al">![细分行业](assets/figures/fine_sector_equity.png)</span></span>
-<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>中国 ETF 数据的双源获取与质量诊断；</span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>五因子 Ridge、Lasso 与固定复合分数基线；</span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一收盘、T+1、费用和逐笔交易审计；</span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>组件拆解、训练窗口、频率、成本、市场状态和固定起点检验；</span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>两个量价因子的增量测试；</span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>14 类细分行业数据与短样本验证；</span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>完整 CSV、图表和运行清单。</span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## 下一轮优先级</span></span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**停止扩张参数网格**，冻结五因子、8 年、月频作为跟踪基线；</span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>从 2026-07 起积累真正未见的前瞻区间；</span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>重点监控能源贡献、换手、成本和模型系数漂移；</span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>为细分行业等待更长评价窗口，不用 108 天结果选模型；</span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>将旧研究代码以新的实验插件迁入平台前，先做逐项人工审查。</span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a><span class="fu"># 完整图表库</span></span>
 <span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a><span class="fu"># 可下载审计材料</span></span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a>下列图表保留了探索过程，适合协作者核查不同分支。正文结论只引用其中通过相应口径检查的部分。</span>
 <span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">运行摘要 JSON</span><span class="co">](assets/tables/run_summary.json)</span></span>
-<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">主策略指标</span><span class="co">](assets/tables/metrics.csv)</span></span>
-<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">组件拆解</span><span class="co">](assets/tables/component_ablation.csv)</span></span>
-<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">训练窗口稳健性</span><span class="co">](assets/tables/training_window_robustness.csv)</span></span>
-<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">调仓频率稳健性</span><span class="co">](assets/tables/frequency_robustness.csv)</span></span>
-<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">量价因子增量检验</span><span class="co">](assets/tables/factor_incremental_tests.csv)</span></span>
-<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">市场状态表现</span><span class="co">](assets/tables/regime_metrics.csv)</span></span>
-<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">行业贡献</span><span class="co">](assets/tables/industry_contribution.csv)</span></span>
-<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">2023 固定起点</span><span class="co">](assets/tables/fixed_origin_2023_validation.csv)</span></span>
-<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">细分行业验证</span><span class="co">](assets/tables/fine_sector_validation.csv)</span></span>
-<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">系数稳定性</span><span class="co">](assets/tables/coefficient_stability.csv)</span></span>
-<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a>::: {.figure-gallery}</span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="al">![原始模型比较](assets/figures/original_models_equity.png)</span></span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口比较](assets/figures/training_windows_equity.png)</span></span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="al">![因子规格总比较](assets/figures/factor_specs_equity.png)</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年因子规格](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年因子规格](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口因子规格](assets/figures/factor_specs_expanding_equity.png)</span></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="al">![组件拆解](assets/figures/component_ablation_equity.png)</span></span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="al">![调仓频率](assets/figures/frequency_equity_15bp.png)</span></span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="al">![成本敏感性](assets/figures/monthly_cost_equity.png)</span></span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="al">![多起点的十二个月检验](assets/figures/multi_origin_12m_equity.png)</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="al">![多起点的完整尾部检验](assets/figures/multi_origin_full_tail_equity.png)</span></span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a><span class="al">![细分行业](assets/figures/fine_sector_equity.png)</span></span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="fu"># 可下载审计材料</span></span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">运行摘要 JSON</span><span class="co">](assets/tables/run_summary.json)</span></span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">主策略指标</span><span class="co">](assets/tables/metrics.csv)</span></span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">组件拆解</span><span class="co">](assets/tables/component_ablation.csv)</span></span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">训练窗口稳健性</span><span class="co">](assets/tables/training_window_robustness.csv)</span></span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">调仓频率稳健性</span><span class="co">](assets/tables/frequency_robustness.csv)</span></span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">量价因子增量检验</span><span class="co">](assets/tables/factor_incremental_tests.csv)</span></span>
+<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">市场状态表现</span><span class="co">](assets/tables/regime_metrics.csv)</span></span>
+<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">行业贡献</span><span class="co">](assets/tables/industry_contribution.csv)</span></span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">多起点绩效</span><span class="co">](assets/tables/multi_origin_validation.csv)</span></span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">多起点训练与系数审计</span><span class="co">](assets/tables/multi_origin_training_audit.csv)</span></span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">多起点日收益</span><span class="co">](assets/tables/multi_origin_daily_returns.csv)</span></span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">多起点运行摘要</span><span class="co">](assets/tables/multi_origin_summary.json)</span></span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">细分行业验证</span><span class="co">](assets/tables/fine_sector_validation.csv)</span></span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">系数稳定性</span><span class="co">](assets/tables/coefficient_stability.csv)</span></span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
