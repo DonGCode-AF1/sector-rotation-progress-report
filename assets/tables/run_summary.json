@@ -1,0 +1,809 @@
+{
+  "status": "completed",
+  "data_start": "2015-08-04",
+  "data_end": "2026-06-18",
+  "prospective_holdout_start": "2026-07-01",
+  "broad": {
+    "broad_factor_specifications": 36,
+    "frequency_specifications": 45,
+    "t1_audit_rows": 1810,
+    "t1_violations": 0,
+    "factor_family_pbo": {
+      "pbo": 0.6857142857142857,
+      "splits": 70,
+      "median_test_rank_logit": -0.6931471805599454,
+      "note": "CSCV across the 12 preregistered factor-by-training-window specifications; specifications are correlated."
+    }
+  },
+  "fine": {
+    "status": "ready",
+    "selected_symbols": [
+      "sh512800",
+      "sh512880",
+      "sh512200",
+      "sh512660",
+      "sh512480",
+      "sh515050",
+      "sh512980",
+      "sh512010",
+      "sz159928",
+      "sh512400",
+      "sh515220",
+      "sh515210",
+      "sz159825",
+      "sh512580"
+    ],
+    "selected_count": 14,
+    "common_start": "2020-12-29",
+    "common_end": "2026-06-18",
+    "failures": [],
+    "overlap_audit": [
+      {
+        "left": "sh512800",
+        "right": "sh512880",
+        "first_252_return_correlation": 0.5284748326245646,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512200",
+        "first_252_return_correlation": 0.6034109480592056,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512660",
+        "first_252_return_correlation": 0.13308037024608893,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512480",
+        "first_252_return_correlation": 0.36396313176682166,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh515050",
+        "first_252_return_correlation": 0.47916979259706954,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.46160177384490536,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.13937416870909689,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.27668187048238835,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.2907313681232215,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.5342834264745967,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.454664640099757,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.18758867002039484,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512800",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.21598884631450876,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512200",
+        "first_252_return_correlation": 0.6647135768010297,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512660",
+        "first_252_return_correlation": 0.437026906041384,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512480",
+        "first_252_return_correlation": 0.5656734260606207,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh515050",
+        "first_252_return_correlation": 0.6504469367163109,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.6797196318560412,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.15393983806711653,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.2329625434404543,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.5991005352066961,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.5850134491222894,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.4779913309566202,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.3677948807237636,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512880",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.4853388552280005,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512660",
+        "first_252_return_correlation": 0.4484646151357004,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512480",
+        "first_252_return_correlation": 0.3503741007727377,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh515050",
+        "first_252_return_correlation": 0.539754339516404,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.6235869415660579,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.4257594011474991,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.5272934035976402,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.6216949444083031,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.5339495051815853,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.5022707021345167,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.13798635010224397,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512200",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.6043456879820802,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh512480",
+        "first_252_return_correlation": 0.6469994508806821,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh515050",
+        "first_252_return_correlation": 0.6374632163199189,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.8098704313846614,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.10843628162821366,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.2109475411168697,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.6216068584847315,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.4150419098797731,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.4428844820863258,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.40592005120624547,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512660",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.7427013772554365,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh515050",
+        "first_252_return_correlation": 0.8680618119994981,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.681235859134093,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.3992097103346561,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.4002386866373291,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.46287738311207854,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.37926612273377247,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.39317303356615285,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.2351813529739543,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512480",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.6951018038908612,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh512980",
+        "first_252_return_correlation": 0.7803100152311726,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.5446654823198513,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.5637440928344465,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.6119086497819649,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.3534991538825317,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.41020314668443175,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.41716669820168795,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515050",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.8026450930643229,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sh512010",
+        "first_252_return_correlation": 0.6055610416026843,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.611774970915793,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.7881266351399276,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.3571943146256218,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.4195399157289589,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.4085939428085015,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512980",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.9029864845147678,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sz159928",
+        "first_252_return_correlation": 0.7513488225625152,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.39496525526192744,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.19097887857396348,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.22718334999061704,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.4787222656960283,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512010",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.44378906089461195,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159928",
+        "right": "sh512400",
+        "first_252_return_correlation": 0.43509755342644546,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159928",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.27514641083408886,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159928",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.2498246693307869,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159928",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.6870451046037258,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159928",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.41238600444266194,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512400",
+        "right": "sh515220",
+        "first_252_return_correlation": 0.6985882811311594,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512400",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.689119615603556,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512400",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.3695143365320464,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh512400",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.7566515428969552,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515220",
+        "right": "sh515210",
+        "first_252_return_correlation": 0.6951630172293531,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515220",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.1654852617696176,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515220",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.4574937981000761,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515210",
+        "right": "sz159825",
+        "first_252_return_correlation": 0.11945983680654271,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sh515210",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.4670723665437197,
+        "overlap": false,
+        "dropped": null
+      },
+      {
+        "left": "sz159825",
+        "right": "sh512580",
+        "first_252_return_correlation": 0.46944625769748954,
+        "overlap": false,
+        "dropped": null
+      }
+    ],
+    "overlap_dropped": [],
+    "metadata": [
+      {
+        "symbol": "sh512800",
+        "industry": "银行",
+        "start": "2017-08-03",
+        "end": "2026-06-18",
+        "history_years": 8.88432580424367,
+        "sina_rows": 2153,
+        "yahoo_rows": 2163
+      },
+      {
+        "symbol": "sh512880",
+        "industry": "证券",
+        "start": "2016-08-08",
+        "end": "2026-06-18",
+        "history_years": 9.869952087611225,
+        "sina_rows": 2393,
+        "yahoo_rows": 2394
+      },
+      {
+        "symbol": "sh512200",
+        "industry": "房地产",
+        "start": "2017-09-25",
+        "end": "2026-06-18",
+        "history_years": 8.739219712525667,
+        "sina_rows": 2116,
+        "yahoo_rows": 2120
+      },
+      {
+        "symbol": "sh512660",
+        "industry": "军工",
+        "start": "2016-08-08",
+        "end": "2026-06-18",
+        "history_years": 9.869952087611225,
+        "sina_rows": 2393,
+        "yahoo_rows": 2394
+      },
+      {
+        "symbol": "sh512480",
+        "industry": "半导体",
+        "start": "2019-06-12",
+        "end": "2026-06-18",
+        "history_years": 7.028062970568104,
+        "sina_rows": 1702,
+        "yahoo_rows": 1710
+      },
+      {
+        "symbol": "sh515050",
+        "industry": "5G通信",
+        "start": "2019-10-16",
+        "end": "2026-06-18",
+        "history_years": 6.683093771389459,
+        "sina_rows": 1619,
+        "yahoo_rows": 1625
+      },
+      {
+        "symbol": "sh512980",
+        "industry": "传媒",
+        "start": "2018-01-19",
+        "end": "2026-06-18",
+        "history_years": 8.421629021218344,
+        "sina_rows": 2038,
+        "yahoo_rows": 2041
+      },
+      {
+        "symbol": "sh512010",
+        "industry": "医药",
+        "start": "2015-08-04",
+        "end": "2026-06-18",
+        "history_years": 10.882956878850102,
+        "sina_rows": 2638,
+        "yahoo_rows": 3082
+      },
+      {
+        "symbol": "sz159928",
+        "industry": "消费",
+        "start": "2013-09-16",
+        "end": "2026-06-18",
+        "history_years": 12.763860369609857,
+        "sina_rows": 3098,
+        "yahoo_rows": 3102
+      },
+      {
+        "symbol": "sh512400",
+        "industry": "有色金属",
+        "start": "2017-09-01",
+        "end": "2026-06-18",
+        "history_years": 8.804928131416839,
+        "sina_rows": 2132,
+        "yahoo_rows": 2136
+      },
+      {
+        "symbol": "sh515220",
+        "industry": "煤炭",
+        "start": "2020-03-02",
+        "end": "2026-06-18",
+        "history_years": 6.30527036276523,
+        "sina_rows": 1528,
+        "yahoo_rows": 1534
+      },
+      {
+        "symbol": "sh515210",
+        "industry": "钢铁",
+        "start": "2020-03-02",
+        "end": "2026-06-18",
+        "history_years": 6.30527036276523,
+        "sina_rows": 1528,
+        "yahoo_rows": 1534
+      },
+      {
+        "symbol": "sz159825",
+        "industry": "农业",
+        "start": "2020-12-29",
+        "end": "2026-06-18",
+        "history_years": 5.478439425051334,
+        "sina_rows": 1324,
+        "yahoo_rows": 1330
+      },
+      {
+        "symbol": "sh512580",
+        "industry": "环保",
+        "start": "2017-02-28",
+        "end": "2026-06-18",
+        "history_years": 9.311430527036277,
+        "sina_rows": 2249,
+        "yahoo_rows": 2265
+      }
+    ]
+  }
+}

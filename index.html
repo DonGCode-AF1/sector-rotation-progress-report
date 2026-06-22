@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="量化研究项目组">
+<meta name="description" content="面向协作者的完整进展说明：研究逻辑、数据、模型、执行流程、阶段结果、稳健性与下一步。">
+
+<title>中国板块轮动策略：阶段性技术汇报 – 中国板块轮动研究</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6244fa8d7442d72522c0517b550ef25c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="report.css">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">中国板块轮动研究</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="搜索"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">阶段性汇报</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./assets/tables/run_summary.json"> 
+<span class="menu-text">运行清单</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#技术摘要" id="toc-技术摘要" class="nav-link active" data-scroll-target="#技术摘要">技术摘要</a></li>
+  <li><a href="#当前能够说什么" id="toc-当前能够说什么" class="nav-link" data-scroll-target="#当前能够说什么">当前能够说什么</a></li>
+  <li><a href="#核心逻辑模型预测什么组合交易什么" id="toc-核心逻辑模型预测什么组合交易什么" class="nav-link" data-scroll-target="#核心逻辑模型预测什么组合交易什么">核心逻辑：模型预测什么，组合交易什么</a>
+  <ul class="collapse">
+  <li><a href="#研究对象与直觉" id="toc-研究对象与直觉" class="nav-link" data-scroll-target="#研究对象与直觉">研究对象与直觉</a></li>
+  <li><a href="#五因子与-ridge" id="toc-五因子与-ridge" class="nav-link" data-scroll-target="#五因子与-ridge">五因子与 Ridge</a></li>
+  <li><a href="#关键伪代码" id="toc-关键伪代码" class="nav-link" data-scroll-target="#关键伪代码">关键伪代码</a></li>
+  </ul></li>
+  <li><a href="#操作流程从数据到交易记录" id="toc-操作流程从数据到交易记录" class="nav-link" data-scroll-target="#操作流程从数据到交易记录">操作流程：从数据到交易记录</a>
+  <ul class="collapse">
+  <li><a href="#数据获取与冻结" id="toc-数据获取与冻结" class="nav-link" data-scroll-target="#数据获取与冻结">1. 数据获取与冻结</a></li>
+  <li><a href="#投资标的域" id="toc-投资标的域" class="nav-link" data-scroll-target="#投资标的域">2. 投资标的域</a></li>
+  <li><a href="#标签训练与走步" id="toc-标签训练与走步" class="nav-link" data-scroll-target="#标签训练与走步">3. 标签、训练与走步</a></li>
+  <li><a href="#中国交易规则与成本" id="toc-中国交易规则与成本" class="nav-link" data-scroll-target="#中国交易规则与成本">4. 中国交易规则与成本</a></li>
+  <li><a href="#结果与审计文件" id="toc-结果与审计文件" class="nav-link" data-scroll-target="#结果与审计文件">5. 结果与审计文件</a></li>
+  </ul></li>
+  <li><a href="#主结果已见走步区间表现较强" id="toc-主结果已见走步区间表现较强" class="nav-link" data-scroll-target="#主结果已见走步区间表现较强">主结果：已见走步区间表现较强</a></li>
+  <li><a href="#机制拆解200-日趋势过滤贡献最大" id="toc-机制拆解200-日趋势过滤贡献最大" class="nav-link" data-scroll-target="#机制拆解200-日趋势过滤贡献最大">机制拆解：200 日趋势过滤贡献最大</a></li>
+  <li><a href="#训练窗口方向一致强度并不稳定" id="toc-训练窗口方向一致强度并不稳定" class="nav-link" data-scroll-target="#训练窗口方向一致强度并不稳定">训练窗口：方向一致，强度并不稳定</a></li>
+  <li><a href="#调仓频率月频不是模型学出来的但更匹配当前证据" id="toc-调仓频率月频不是模型学出来的但更匹配当前证据" class="nav-link" data-scroll-target="#调仓频率月频不是模型学出来的但更匹配当前证据">调仓频率：月频不是模型学出来的，但更匹配当前证据</a></li>
+  <li><a href="#成本结论对-030bp-有一定韧性" id="toc-成本结论对-030bp-有一定韧性" class="nav-link" data-scroll-target="#成本结论对-030bp-有一定韧性">成本：结论对 0–30bp 有一定韧性</a></li>
+  <li><a href="#年固定起点降低持续重训依赖但仍是事后检验" id="toc-年固定起点降低持续重训依赖但仍是事后检验" class="nav-link" data-scroll-target="#年固定起点降低持续重训依赖但仍是事后检验">2023 年固定起点：降低持续重训依赖，但仍是事后检验</a></li>
+  <li><a href="#量价扩展尚未满足进入主策略的标准" id="toc-量价扩展尚未满足进入主策略的标准" class="nav-link" data-scroll-target="#量价扩展尚未满足进入主策略的标准">量价扩展：尚未满足进入主策略的标准</a></li>
+  <li><a href="#市场状态与行业贡献结果存在集中风险" id="toc-市场状态与行业贡献结果存在集中风险" class="nav-link" data-scroll-target="#市场状态与行业贡献结果存在集中风险">市场状态与行业贡献：结果存在集中风险</a></li>
+  <li><a href="#细分行业验证108-天不足以得出结论" id="toc-细分行业验证108-天不足以得出结论" class="nav-link" data-scroll-target="#细分行业验证108-天不足以得出结论">细分行业验证：108 天不足以得出结论</a></li>
+  <li><a href="#综合比较面板" id="toc-综合比较面板" class="nav-link" data-scroll-target="#综合比较面板">综合比较面板</a></li>
+  <li><a href="#过拟合与结论边界" id="toc-过拟合与结论边界" class="nav-link" data-scroll-target="#过拟合与结论边界">过拟合与结论边界</a>
+  <ul class="collapse">
+  <li><a href="#已经做的防护" id="toc-已经做的防护" class="nav-link" data-scroll-target="#已经做的防护">已经做的防护</a></li>
+  <li><a href="#尚未解决的问题" id="toc-尚未解决的问题" class="nav-link" data-scroll-target="#尚未解决的问题">尚未解决的问题</a></li>
+  </ul></li>
+  <li><a href="#示例交易流程" id="toc-示例交易流程" class="nav-link" data-scroll-target="#示例交易流程">示例交易流程</a></li>
+  <li><a href="#当前交付与协作接口" id="toc-当前交付与协作接口" class="nav-link" data-scroll-target="#当前交付与协作接口">当前交付与协作接口</a>
+  <ul class="collapse">
+  <li><a href="#已完成" id="toc-已完成" class="nav-link" data-scroll-target="#已完成">已完成</a></li>
+  <li><a href="#下一轮优先级" id="toc-下一轮优先级" class="nav-link" data-scroll-target="#下一轮优先级">下一轮优先级</a></li>
+  </ul></li>
+  <li><a href="#完整图表库" id="toc-完整图表库" class="nav-link" data-scroll-target="#完整图表库">完整图表库</a></li>
+  <li><a href="#可下载审计材料" id="toc-可下载审计材料" class="nav-link" data-scroll-target="#可下载审计材料">可下载审计材料</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">中国板块轮动策略：阶段性技术汇报</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">从最小流程验证到第二轮稳健性研究</p>
+</div>
+
+<div>
+  <div class="description">
+    面向协作者的完整进展说明：研究逻辑、数据、模型、执行流程、阶段结果、稳健性与下一步。
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>量化研究项目组 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年6月22日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="report-status">
+<p><strong>当前状态：流程已跑通，基线可复现，但尚未通过全部稳健性判定。</strong> 公开数据截止 2026-06-18；2023 年后区间已经被研究者查看，真正的前瞻冻结期拟从 2026-07 开始。</p>
+</div>
+<section id="技术摘要" class="level1">
+<h1>技术摘要</h1>
+<p><strong>目前最强的可支持结论，是“绝对趋势约束下的行业相对排序”形成了一个值得继续前瞻跟踪的防御型轮动基线，而不是已经证明存在稳定的机器学习 Alpha。</strong> 在 6 类 ETF、8 年滚动训练、月末调仓、单边 15bp 成本的全走步结果中，Ridge 基线 CAGR 为 <strong>20.06%</strong>、Sharpe 为 <strong>0.93</strong>、最大回撤为 <strong>-21.87%</strong>。同口径沪深 300 ETF 的 CAGR 为 <strong>3.09%</strong>、Sharpe 为 <strong>0.26</strong>。</p>
+<p><strong>机制拆解改变了项目解释。</strong> 仅靠 Ridge 排名时 CAGR 只有 <strong>4.72%</strong>；加入 200 日趋势过滤后升至 <strong>20.33%</strong>。反波动率配置主要改变风险分配，并未单独创造收益。因而不能把完整回测结果全部归因于五因子或 Ridge。</p>
+<p><strong>提高复杂度没有稳定改善结果。</strong> 两个量价因子没有在 5 年、8 年和扩展窗口中一致提高风险收益；周频虽然接近月频，但换手约为月频的 2.5 倍；14 类细分行业只有 108 个评价日，暂不构成外部验证。</p>
+<p><strong>过拟合风险仍然显著。</strong> 12 个预注册“因子 × 训练窗口”规格的 CSCV/PBO 约为 <strong>0.69</strong>；能源 ETF 对算法收益贡献约 <strong>47.96%</strong>，超过预设集中度警戒线。当前结果应视为探索性走步证据。</p>
+<div class="key-metrics">
+<div class="metric">
+<p><span>全期 CAGR</span><strong>20.06%</strong><small>Ridge 基线 · 15bp</small></p>
+</div>
+<div class="metric">
+<p><span>Sharpe</span><strong>0.93</strong><small>2020-10 至 2026-06</small></p>
+</div>
+<div class="metric">
+<p><span>最大回撤</span><strong>-21.87%</strong><small>完整基线</small></p>
+</div>
+<div class="metric warning">
+<p><span>规格 PBO</span><strong>0.69</strong><small>继续挑最优规格风险高</small></p>
+</div>
+</div>
+</section>
+<section id="当前能够说什么" class="level1">
+<h1>当前能够说什么</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>研究命题</th>
+<th>当前证据</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ridge 完整基线在已见走步区间明显优于宽基与行业等权</td>
+<td>CAGR 20.06%，Sharpe 0.93</td>
+<td><strong>阶段性支持</strong></td>
+</tr>
+<tr class="even">
+<td>预测模型本身形成稳定 Alpha</td>
+<td>仅排名 CAGR 4.72%，Sharpe 0.33</td>
+<td><strong>不支持</strong></td>
+</tr>
+<tr class="odd">
+<td>200 日趋势过滤是主要增量机制</td>
+<td>排名＋趋势 CAGR 20.33%</td>
+<td><strong>支持，但仍属描述性拆解</strong></td>
+</tr>
+<tr class="even">
+<td>量价因子带来稳定增量</td>
+<td>不同训练窗口下方向不一致</td>
+<td><strong>不支持</strong></td>
+</tr>
+<tr class="odd">
+<td>更高调仓频率改善绩效</td>
+<td>成本后月频优于其他频率</td>
+<td><strong>不支持</strong></td>
+</tr>
+<tr class="even">
+<td>细分行业宇宙可以复现</td>
+<td>仅 108 个评价日且结果分化</td>
+<td><strong>证据不足</strong></td>
+</tr>
+<tr class="odd">
+<td>2023 年后属于真正冻结测试</td>
+<td>区间已在迭代中被查看</td>
+<td><strong>否</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="核心逻辑模型预测什么组合交易什么" class="level1">
+<h1>核心逻辑：模型预测什么，组合交易什么</h1>
+<section id="研究对象与直觉" class="level2">
+<h2 class="anchored" data-anchor-id="研究对象与直觉">研究对象与直觉</h2>
+<p>策略不预测单只股票，也不预测新闻。它把 6 类代表性 ETF 看作低维行业状态，在每个信号日用价格与风险特征估计未来 21 个交易日的相对收益排序。</p>
+<p>选择 ETF 的工程原因包括：减少个股事件与财务数据口径问题；降低特征维度与算力需求；用中低频交易控制费用和噪声；让策略更接近小额资金可执行的配置问题。代价是样本短、行业颗粒度粗、代表性与幸存者偏差需要额外处理。</p>
+</section>
+<section id="五因子与-ridge" class="level2">
+<h2 class="anchored" data-anchor-id="五因子与-ridge">五因子与 Ridge</h2>
+<p>当前主线保留五个价格/风险因子。它们在每个信号日进行横截面标准化，再输入 Ridge 回归。Ridge 的作用不是“自动发现行业趋势”，而是当动量、趋势与波动特征高度相关时，通过 (L_2) 收缩限制系数幅度，使行业排序不至于被单个窗口中的偶然相关主导。</p>
+<p><span class="math display">\[
+\widehat{\beta}
+=\arg\min_\beta\left[\sum(y-X\beta)^2+\lambda\sum_j\beta_j^2\right],
+\qquad \lambda=10
+\]</span></p>
+<p>预测层输出每只 ETF 的分数，随后才进入组合层：</p>
+<ol type="1">
+<li>按预测分数排序；</li>
+<li>剔除低于自身 200 日均线的 ETF；</li>
+<li>从合格行业中选择排名靠前者；</li>
+<li>按反波动率配置权重；</li>
+<li>在下一交易日收盘执行目标权重。</li>
+</ol>
+<div class="logic-flow">
+<p><strong>历史价格/成交额</strong> → <strong>点时特征</strong> → <strong>Ridge 预测分数</strong> → <strong>相对排序</strong> → <strong>200 日趋势过滤</strong> → <strong>反波动率权重</strong> → <strong>T+1 / 下一收盘成交</strong></p>
+</div>
+</section>
+<section id="关键伪代码" class="level2">
+<h2 class="anchored" data-anchor-id="关键伪代码">关键伪代码</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> signal_date <span class="kw">in</span> rebalance_dates:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> samples.known_by(signal_date)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> train.drop_labels_overlapping(signal_date)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    scaler.fit(train.features)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    ridge.fit(scaler.transform(train.features), train.forward_return)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> ridge.predict(scaler.transform(features.at(signal_date)))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    eligible <span class="op">=</span> scores[price.at(signal_date) <span class="op">&gt;</span> moving_average_200]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    targets <span class="op">=</span> inverse_volatility(top_ranked(eligible))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    execute_at_next_close(targets, enforce_t_plus_one<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="操作流程从数据到交易记录" class="level1">
+<h1>操作流程：从数据到交易记录</h1>
+<section id="数据获取与冻结" class="level2">
+<h2 class="anchored" data-anchor-id="数据获取与冻结">1. 数据获取与冻结</h2>
+<p>历史实现从公开接口获取中国 ETF 日线，并用新浪/雅虎双源数据做诊断；工程规划中将 AKShare 作为中国市场数据入口。原始文件保留抓取来源和日期，处理后统一为复权收盘价、成交额和交易日索引。</p>
+<p>目前宽行业数据覆盖 2015-08-04 至 2026-06-18。14 类细分行业共同样本从 2020-12-29 才开始。免费接口并不是严格的点时数据库，因此本报告不把“成功下载”视作数据质量已经解决。</p>
+</section>
+<section id="投资标的域" class="level2">
+<h2 class="anchored" data-anchor-id="投资标的域">2. 投资标的域</h2>
+<ul>
+<li>宽行业基线：6 类代表 ETF；</li>
+<li>基准：510300 沪深 300 ETF 与行业等权组合；</li>
+<li>细分验证：14 只预定义行业代表 ETF；</li>
+<li>不回填 ETF 成立前历史；</li>
+<li>对高度重叠 ETF、短历史与低成交额进行审计。</li>
+</ul>
+</section>
+<section id="标签训练与走步" class="level2">
+<h2 class="anchored" data-anchor-id="标签训练与走步">3. 标签、训练与走步</h2>
+<ul>
+<li>预测目标：未来 21 个交易日收益；</li>
+<li>主窗口：滚动 8 年；稳健性窗口为滚动 5 年与扩展窗口；</li>
+<li>调仓日：月末为冻结基线；</li>
+<li>标签清理：信号日尚未结束的未来收益标签不得进入训练；</li>
+<li>额外检验：只用 2022-12-30 前已完成标签拟合一次，2023 年后锁定系数。</li>
+</ul>
+</section>
+<section id="中国交易规则与成本" class="level2">
+<h2 class="anchored" data-anchor-id="中国交易规则与成本">4. 中国交易规则与成本</h2>
+<p>信号使用交易日 (t) 收盘及以前的信息，成交发生在下一交易日收盘。交易审计共 1,810 行，检测到的 T+1 违规为 0。成本敏感性统一比较 0、15 和 30bp；当前主结果使用单边 15bp。</p>
+</section>
+<section id="结果与审计文件" class="level2">
+<h2 class="anchored" data-anchor-id="结果与审计文件">5. 结果与审计文件</h2>
+<p>每次运行输出日收益、净值、目标权重、交易日志、训练审计、IC、成本敏感性、组件拆解和稳健性表。报告末尾提供完整 CSV 下载，便于协作者复核数字而不依赖截图。</p>
+</section>
+</section>
+<section id="主结果已见走步区间表现较强" class="level1">
+<h1>主结果：已见走步区间表现较强</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/equity_curves.png" class="img-fluid figure-img" alt="中国板块轮动策略、量价扩展和沪深300 ETF净值曲线"></p>
+<figcaption>原五因子 Ridge、量价扩展与沪深 300 ETF 的净值比较。区间为 2020-10-12 至 2026-06-18；该区间已经被研究者查看。</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>策略</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">年化波动</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">最大回撤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ridge 走步基线</td>
+<td style="text-align: right;"><strong>20.06%</strong></td>
+<td style="text-align: right;">22.23%</td>
+<td style="text-align: right;"><strong>0.93</strong></td>
+<td style="text-align: right;">-21.87%</td>
+</tr>
+<tr class="even">
+<td>Lasso 走步</td>
+<td style="text-align: right;">9.75%</td>
+<td style="text-align: right;">16.77%</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">-19.65%</td>
+</tr>
+<tr class="odd">
+<td>固定复合分数</td>
+<td style="text-align: right;">16.49%</td>
+<td style="text-align: right;">22.40%</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">-26.98%</td>
+</tr>
+<tr class="even">
+<td>行业等权</td>
+<td style="text-align: right;">6.75%</td>
+<td style="text-align: right;">17.47%</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">-26.04%</td>
+</tr>
+<tr class="odd">
+<td>沪深 300 ETF</td>
+<td style="text-align: right;">3.09%</td>
+<td style="text-align: right;">18.09%</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">-42.16%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>解释。</strong> 完整 Ridge 基线在已见区间的累计结果具有经济意义，但不同模型共享趋势过滤和组合规则，不能仅凭这张图判断机器学习预测贡献。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/drawdowns.png" class="img-fluid figure-img" alt="中国板块轮动模型回撤曲线"></p>
+<figcaption>各模型的历史回撤路径。</figcaption>
+</figure>
+</div>
+</section>
+<section id="机制拆解200-日趋势过滤贡献最大" class="level1">
+<h1>机制拆解：200 日趋势过滤贡献最大</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/component_ablation_equity.png" class="img-fluid figure-img" alt="策略组件拆解净值曲线"></p>
+<figcaption>仅排名、趋势过滤、反波动率、完整基线与量价扩展的净值路径。</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>组件</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">最大回撤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>仅 Ridge 排名</td>
+<td style="text-align: right;">4.72%</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">-36.51%</td>
+</tr>
+<tr class="even">
+<td>排名＋200 日趋势</td>
+<td style="text-align: right;"><strong>20.33%</strong></td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;"><strong>-21.62%</strong></td>
+</tr>
+<tr class="odd">
+<td>排名＋反波动率</td>
+<td style="text-align: right;">3.53%</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">-35.33%</td>
+</tr>
+<tr class="even">
+<td>完整基线</td>
+<td style="text-align: right;">20.06%</td>
+<td style="text-align: right;"><strong>0.93</strong></td>
+<td style="text-align: right;">-21.87%</td>
+</tr>
+<tr class="odd">
+<td>完整基线＋量价</td>
+<td style="text-align: right;">18.24%</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">-21.87%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最重要的阶段发现。</strong> 完整策略的优势主要由绝对趋势过滤产生，Ridge 排名本身较弱；反波动率更多承担配置与风险缩放。这使策略更适合被定义为“趋势约束下的行业相对排序”，而不是稳定的纯因子 Alpha。</p>
+</section>
+<section id="训练窗口方向一致强度并不稳定" class="level1">
+<h1>训练窗口：方向一致，强度并不稳定</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/training_windows_equity.png" class="img-fluid figure-img" alt="不同训练窗口净值曲线"></p>
+<figcaption>原五因子在 5 年、8 年和扩展训练窗口中的净值比较。</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>训练方式</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">最大回撤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>滚动 5 年</td>
+<td style="text-align: right;">13.01%</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">-29.82%</td>
+</tr>
+<tr class="even">
+<td>滚动 8 年</td>
+<td style="text-align: right;"><strong>20.06%</strong></td>
+<td style="text-align: right;"><strong>0.93</strong></td>
+<td style="text-align: right;">-21.87%</td>
+</tr>
+<tr class="odd">
+<td>扩展窗口</td>
+<td style="text-align: right;">18.76%</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;"><strong>-21.87%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>三种训练方式均为正收益，但结果强度明显不同。8 年窗口不能仅因历史最优而被视为已验证最优；它应保持为冻结基线，在前瞻期与其他两个窗口并列监控。</p>
+</section>
+<section id="调仓频率月频不是模型学出来的但更匹配当前证据" class="level1">
+<h1>调仓频率：月频不是模型学出来的，但更匹配当前证据</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/frequency_equity_15bp.png" class="img-fluid figure-img" alt="不同调仓频率净值曲线"></p>
+<figcaption>月频、10 日、周频、日频与事件触发方案，统一使用单边 15bp 成本。</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>调仓方式</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">最大回撤</th>
+<th style="text-align: right;">年化总权重交易量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>月频</td>
+<td style="text-align: right;"><strong>20.06%</strong></td>
+<td style="text-align: right;"><strong>0.93</strong></td>
+<td style="text-align: right;"><strong>-21.87%</strong></td>
+<td style="text-align: right;">6.66</td>
+</tr>
+<tr class="even">
+<td>10 日</td>
+<td style="text-align: right;">14.52%</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">-27.42%</td>
+<td style="text-align: right;">10.76</td>
+</tr>
+<tr class="odd">
+<td>周频</td>
+<td style="text-align: right;">19.26%</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">-24.35%</td>
+<td style="text-align: right;">16.74</td>
+</tr>
+<tr class="even">
+<td>日频压力测试</td>
+<td style="text-align: right;">13.91%</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">-24.68%</td>
+<td style="text-align: right;">37.87</td>
+</tr>
+<tr class="odd">
+<td>事件触发</td>
+<td style="text-align: right;">14.11%</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">-43.92%</td>
+<td style="text-align: right;">12.61</td>
+</tr>
+</tbody>
+</table>
+<p>月频是人为预设的研究与交易约束，而非 Ridge 自动选择的周期。稳健性结果表明，提高刷新频率并未在全期成本后改善绩效；周频接近月频，但换手约为其 2.5 倍。因此没有充分依据将周频事后升级为主频率。</p>
+</section>
+<section id="成本结论对-030bp-有一定韧性" class="level1">
+<h1>成本：结论对 0–30bp 有一定韧性</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/monthly_cost_equity.png" class="img-fluid figure-img" alt="月频策略成本敏感性曲线"></p>
+<figcaption>月频基线在 0、15 与 30bp 成本下的净值。</figcaption>
+</figure>
+</div>
+<ul>
+<li>0bp：CAGR 21.26%；</li>
+<li>15bp：CAGR 20.06%；</li>
+<li>30bp：CAGR 18.87%。</li>
+</ul>
+<p>成本敏感性没有推翻月频结果，但该模型仍未包括所有真实冲击：停牌、涨跌停、尾盘流动性、跟踪误差和大额交易容量都可能使实际结果更弱。</p>
+</section>
+<section id="年固定起点降低持续重训依赖但仍是事后检验" class="level1">
+<h1>2023 年固定起点：降低持续重训依赖，但仍是事后检验</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/fixed_origin_2023_equity.png" class="img-fluid figure-img" alt="2023年固定起点检验净值"></p>
+<figcaption>只使用 2022-12-30 前已结束标签拟合一次 Ridge，随后锁定系数。</figcaption>
+</figure>
+</div>
+<p>原五因子固定模型在 2023-01-04 至 2026-06-18 的 CAGR 为 <strong>21.66%</strong>、Sharpe 为 <strong>1.08</strong>、最大回撤为 <strong>-14.58%</strong>。它支持“结果不完全依赖 2023 年后的持续重训”，但这段数据已经在研究过程中被查看，因此仍不能称为独立冻结样本。</p>
+</section>
+<section id="量价扩展尚未满足进入主策略的标准" class="level1">
+<h1>量价扩展：尚未满足进入主策略的标准</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/factor_specs_equity.png" class="img-fluid figure-img" alt="量价因子规格净值比较"></p>
+<figcaption>四种因子规格在主 8 年训练窗口下的净值。</figcaption>
+</figure>
+</div>
+<p>成交额加速度与量价确认在部分窗口改善了结果，但并未在滚动 5 年、滚动 8 年和扩展窗口中方向一致；8 年窗口中完整量价版本还把年化总权重交易量从 6.66 提高到 7.63。按照预注册标准，它们只能保留为状态依赖候选，不能进入当前主策略。</p>
+<details>
+<summary>
+查看不同训练方式下的因子规格图
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/factor_specs_rolling_5y_equity.png" class="img-fluid figure-img"></p>
+<figcaption>滚动 5 年</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/factor_specs_rolling_8y_equity.png" class="img-fluid figure-img"></p>
+<figcaption>滚动 8 年</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/factor_specs_expanding_equity.png" class="img-fluid figure-img"></p>
+<figcaption>扩展窗口</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="市场状态与行业贡献结果存在集中风险" class="level1">
+<h1>市场状态与行业贡献：结果存在集中风险</h1>
+<p>按 510300 的 200 日均线与 63 日收益事后划分，完整基线在牛、熊、震荡状态的 Sharpe 分别约为 <strong>0.75、0.92、1.29</strong>，相对 510300 的年化日均超额换算均为正。但这是事后归因，不能解释为策略能够提前识别市场状态。</p>
+<p>行业贡献显示能源 ETF 贡献约 <strong>47.96%</strong> 的算法收益，超过预设 35% 警戒线。即使总净值较好，这一集中度也降低了“广泛行业轮动能力”的可信度。前瞻期需要同时监控行业贡献和权重集中，而不是只看组合收益。</p>
+</section>
+<section id="细分行业验证108-天不足以得出结论" class="level1">
+<h1>细分行业验证：108 天不足以得出结论</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/fine_sector_equity.png" class="img-fluid figure-img" alt="细分行业短样本验证净值"></p>
+<figcaption>14 类细分行业版本的短样本净值。</figcaption>
+</figure>
+</div>
+<p>14 类数据全部成功获取，但共同样本从 2020-12-29 才开始。经过 5 年训练后，评价窗口只有 2026 年的 108 个交易日：原五因子版本 Sharpe 为 -0.95，量价版本为 0.64。样本太短且已经被查看，这两个数字都不应被用于选择模型。</p>
+</section>
+<section id="综合比较面板" class="level1">
+<h1>综合比较面板</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/figures/comparison_dashboard.png" class="img-fluid figure-img" alt="中国板块轮动全部预注册尝试比较面板"></p>
+<figcaption>训练窗口、因子扩展、组件拆解、频率、成本与固定起点的统一比较。</figcaption>
+</figure>
+</div>
+</section>
+<section id="过拟合与结论边界" class="level1">
+<h1>过拟合与结论边界</h1>
+<section id="已经做的防护" class="level2">
+<h2 class="anchored" data-anchor-id="已经做的防护">已经做的防护</h2>
+<ul>
+<li>所有滚动特征只使用信号日及以前数据；</li>
+<li>下一交易日收盘执行并检查 T+1；</li>
+<li>清除尚未结束的重叠标签；</li>
+<li>比较 5 年、8 年与扩展训练窗口；</li>
+<li>同时报告组件、成本、频率、市场状态与细分行业；</li>
+<li>使用固定起点检验持续重训依赖；</li>
+<li>保留不改善或不复现的结果。</li>
+</ul>
+</section>
+<section id="尚未解决的问题" class="level2">
+<h2 class="anchored" data-anchor-id="尚未解决的问题">尚未解决的问题</h2>
+<ul>
+<li>2023 年后区间不是未见样本；</li>
+<li>12 个规格的 PBO 约 0.69，继续筛选历史最优会加剧过拟合；</li>
+<li>能源贡献过度集中；</li>
+<li>细分行业样本长度不足；</li>
+<li>数据源不是严格的商业点时数据库；</li>
+<li>前瞻冻结期尚未积累有效观察。</li>
+</ul>
+<div class="caution">
+<p><strong>对协作者的统一口径：</strong> 当前策略已经完成“可运行、可审计、可拆解”的工程验证；历史结果值得继续研究，但不应描述为已经通过独立样本验证的稳定盈利策略。</p>
+</div>
+</section>
+</section>
+<section id="示例交易流程" class="level1">
+<h1>示例交易流程</h1>
+<p>以下为完整基线最初几次调仓。<code>signal_date</code> 是生成目标权重的日期，<code>trade_date_at_close</code> 是实际模拟成交日期。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>信号日</th>
+<th>成交日</th>
+<th>ETF</th>
+<th>操作</th>
+<th style="text-align: right;">原权重</th>
+<th style="text-align: right;">目标权重</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2020-09-30</td>
+<td>2020-10-09</td>
+<td>sh510230</td>
+<td>买入/增持</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">28.65%</td>
+</tr>
+<tr class="even">
+<td>2020-09-30</td>
+<td>2020-10-09</td>
+<td>sz159929</td>
+<td>买入/增持</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">36.04%</td>
+</tr>
+<tr class="odd">
+<td>2020-09-30</td>
+<td>2020-10-09</td>
+<td>sh512330</td>
+<td>买入/增持</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">35.31%</td>
+</tr>
+<tr class="even">
+<td>2020-10-30</td>
+<td>2020-11-02</td>
+<td>sh510170</td>
+<td>买入/增持</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">35.46%</td>
+</tr>
+<tr class="odd">
+<td>2020-10-30</td>
+<td>2020-11-02</td>
+<td>sh510230</td>
+<td>买入/增持</td>
+<td style="text-align: right;">28.65%</td>
+<td style="text-align: right;">36.56%</td>
+</tr>
+<tr class="even">
+<td>2020-10-30</td>
+<td>2020-11-02</td>
+<td>sz159929</td>
+<td>卖出/减持</td>
+<td style="text-align: right;">36.04%</td>
+<td style="text-align: right;">27.99%</td>
+</tr>
+<tr class="odd">
+<td>2020-10-30</td>
+<td>2020-11-02</td>
+<td>sh512330</td>
+<td>卖出/减持</td>
+<td style="text-align: right;">35.31%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table>
+<p><a href="assets/tables/baseline_trade_log.csv" class="download-link">下载完整交易流水</a></p>
+</section>
+<section id="当前交付与协作接口" class="level1">
+<h1>当前交付与协作接口</h1>
+<section id="已完成" class="level2">
+<h2 class="anchored" data-anchor-id="已完成">已完成</h2>
+<ul>
+<li>中国 ETF 数据的双源获取与质量诊断；</li>
+<li>五因子 Ridge、Lasso 与固定复合分数基线；</li>
+<li>下一收盘、T+1、费用和逐笔交易审计；</li>
+<li>组件拆解、训练窗口、频率、成本、市场状态和固定起点检验；</li>
+<li>两个量价因子的增量测试；</li>
+<li>14 类细分行业数据与短样本验证；</li>
+<li>完整 CSV、图表和运行清单。</li>
+</ul>
+</section>
+<section id="下一轮优先级" class="level2">
+<h2 class="anchored" data-anchor-id="下一轮优先级">下一轮优先级</h2>
+<ol type="1">
+<li><strong>停止扩张参数网格</strong>，冻结五因子、8 年、月频作为跟踪基线；</li>
+<li>从 2026-07 起积累真正未见的前瞻区间；</li>
+<li>重点监控能源贡献、换手、成本和模型系数漂移；</li>
+<li>为细分行业等待更长评价窗口，不用 108 天结果选模型；</li>
+<li>将旧研究代码以新的实验插件迁入平台前，先做逐项人工审查。</li>
+</ol>
+</section>
+</section>
+<section id="完整图表库" class="level1">
+<h1>完整图表库</h1>
+<p>下列图表保留了探索过程，适合协作者核查不同分支。正文结论只引用其中通过相应口径检查的部分。</p>
+<div class="figure-gallery">
+<p><img src="assets/figures/original_models_equity.png" class="img-fluid" alt="原始模型比较"> <img src="assets/figures/training_windows_equity.png" class="img-fluid" alt="训练窗口比较"> <img src="assets/figures/factor_specs_equity.png" class="img-fluid" alt="因子规格总比较"> <img src="assets/figures/factor_specs_rolling_5y_equity.png" class="img-fluid" alt="滚动 5 年因子规格"> <img src="assets/figures/factor_specs_rolling_8y_equity.png" class="img-fluid" alt="滚动 8 年因子规格"> <img src="assets/figures/factor_specs_expanding_equity.png" class="img-fluid" alt="扩展窗口因子规格"> <img src="assets/figures/component_ablation_equity.png" class="img-fluid" alt="组件拆解"> <img src="assets/figures/frequency_equity_15bp.png" class="img-fluid" alt="调仓频率"> <img src="assets/figures/monthly_cost_equity.png" class="img-fluid" alt="成本敏感性"> <img src="assets/figures/fixed_origin_2023_equity.png" class="img-fluid" alt="固定起点"> <img src="assets/figures/fine_sector_equity.png" class="img-fluid" alt="细分行业"></p>
+</div>
+</section>
+<section id="可下载审计材料" class="level1">
+<h1>可下载审计材料</h1>
+<ul>
+<li><a href="assets/tables/run_summary.json">运行摘要 JSON</a></li>
+<li><a href="assets/tables/metrics.csv">主策略指标</a></li>
+<li><a href="assets/tables/component_ablation.csv">组件拆解</a></li>
+<li><a href="assets/tables/training_window_robustness.csv">训练窗口稳健性</a></li>
+<li><a href="assets/tables/frequency_robustness.csv">调仓频率稳健性</a></li>
+<li><a href="assets/tables/factor_incremental_tests.csv">量价因子增量检验</a></li>
+<li><a href="assets/tables/regime_metrics.csv">市场状态表现</a></li>
+<li><a href="assets/tables/industry_contribution.csv">行业贡献</a></li>
+<li><a href="assets/tables/fixed_origin_2023_validation.csv">2023 固定起点</a></li>
+<li><a href="assets/tables/fine_sector_validation.csv">细分行业验证</a></li>
+<li><a href="assets/tables/coefficient_stability.csv">系数稳定性</a></li>
+<li><a href="assets/tables/baseline_trade_log.csv">完整交易流水</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "中国板块轮动策略：阶段性技术汇报"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "从最小流程验证到第二轮稳健性研究"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "量化研究项目组"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-06-22"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "面向协作者的完整进展说明：研究逻辑、数据、模型、执行流程、阶段结果、稳健性与下一步。"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>::: {.report-status}</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>**当前状态：流程已跑通，基线可复现，但尚未通过全部稳健性判定。** 公开数据截止 2026-06-18；2023 年后区间已经被研究者查看，真正的前瞻冻结期拟从 2026-07 开始。</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu"># 技术摘要</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>**目前最强的可支持结论，是“绝对趋势约束下的行业相对排序”形成了一个值得继续前瞻跟踪的防御型轮动基线，而不是已经证明存在稳定的机器学习 Alpha。** 在 6 类 ETF、8 年滚动训练、月末调仓、单边 15bp 成本的全走步结果中，Ridge 基线 CAGR 为 **20.06%**、Sharpe 为 **0.93**、最大回撤为 **-21.87%**。同口径沪深 300 ETF 的 CAGR 为 **3.09%**、Sharpe 为 **0.26**。</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>**机制拆解改变了项目解释。** 仅靠 Ridge 排名时 CAGR 只有 **4.72%**；加入 200 日趋势过滤后升至 **20.33%**。反波动率配置主要改变风险分配，并未单独创造收益。因而不能把完整回测结果全部归因于五因子或 Ridge。</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>**提高复杂度没有稳定改善结果。** 两个量价因子没有在 5 年、8 年和扩展窗口中一致提高风险收益；周频虽然接近月频，但换手约为月频的 2.5 倍；14 类细分行业只有 108 个评价日，暂不构成外部验证。</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>**过拟合风险仍然显著。** 12 个预注册“因子 × 训练窗口”规格的 CSCV/PBO 约为 **0.69**；能源 ETF 对算法收益贡献约 **47.96%**，超过预设集中度警戒线。当前结果应视为探索性走步证据。</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>::: {.key-metrics}</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>::: {.metric}</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="dt">&gt;</span>全期 CAGR<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>20.06%<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Ridge 基线 · 15bp<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>::: {.metric}</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="dt">&gt;</span>Sharpe<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>0.93<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>2020-10 至 2026-06<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>::: {.metric}</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="dt">&gt;</span>最大回撤<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>-21.87%<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>完整基线<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>::: {.metric .warning}</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="dt">&gt;</span>规格 PBO<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>0.69<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>继续挑最优规格风险高<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu"># 当前能够说什么</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 研究命题 <span class="pp">|</span> 当前证据 <span class="pp">|</span> 判定 <span class="pp">|</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ridge 完整基线在已见走步区间明显优于宽基与行业等权 <span class="pp">|</span> CAGR 20.06%，Sharpe 0.93 <span class="pp">|</span> **阶段性支持** <span class="pp">|</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 预测模型本身形成稳定 Alpha <span class="pp">|</span> 仅排名 CAGR 4.72%，Sharpe 0.33 <span class="pp">|</span> **不支持** <span class="pp">|</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 200 日趋势过滤是主要增量机制 <span class="pp">|</span> 排名＋趋势 CAGR 20.33% <span class="pp">|</span> **支持，但仍属描述性拆解** <span class="pp">|</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 量价因子带来稳定增量 <span class="pp">|</span> 不同训练窗口下方向不一致 <span class="pp">|</span> **不支持** <span class="pp">|</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 更高调仓频率改善绩效 <span class="pp">|</span> 成本后月频优于其他频率 <span class="pp">|</span> **不支持** <span class="pp">|</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 细分行业宇宙可以复现 <span class="pp">|</span> 仅 108 个评价日且结果分化 <span class="pp">|</span> **证据不足** <span class="pp">|</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2023 年后属于真正冻结测试 <span class="pp">|</span> 区间已在迭代中被查看 <span class="pp">|</span> **否** <span class="pp">|</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="fu"># 核心逻辑：模型预测什么，组合交易什么</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## 研究对象与直觉</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>策略不预测单只股票，也不预测新闻。它把 6 类代表性 ETF 看作低维行业状态，在每个信号日用价格与风险特征估计未来 21 个交易日的相对收益排序。</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>选择 ETF 的工程原因包括：减少个股事件与财务数据口径问题；降低特征维度与算力需求；用中低频交易控制费用和噪声；让策略更接近小额资金可执行的配置问题。代价是样本短、行业颗粒度粗、代表性与幸存者偏差需要额外处理。</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## 五因子与 Ridge</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>当前主线保留五个价格/风险因子。它们在每个信号日进行横截面标准化，再输入 Ridge 回归。Ridge 的作用不是“自动发现行业趋势”，而是当动量、趋势与波动特征高度相关时，通过 (L_2) 收缩限制系数幅度，使行业排序不至于被单个窗口中的偶然相关主导。</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>\widehat{\beta}</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>=\arg\min_\beta\left<span class="co">[</span><span class="ot">\sum(y-X\beta)^2+\lambda\sum_j\beta_j^2\right</span><span class="co">]</span>,</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>\qquad \lambda=10</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>预测层输出每只 ETF 的分数，随后才进入组合层：</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>按预测分数排序；</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>剔除低于自身 200 日均线的 ETF；</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>从合格行业中选择排名靠前者；</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>按反波动率配置权重；</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>在下一交易日收盘执行目标权重。</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>::: {.logic-flow}</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>**历史价格/成交额** → **点时特征** → **Ridge 预测分数** → **相对排序** → **200 日趋势过滤** → **反波动率权重** → **T+1 / 下一收盘成交**</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## 关键伪代码</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> signal_date <span class="kw">in</span> rebalance_dates:</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> samples.known_by(signal_date)</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    train <span class="op">=</span> train.drop_labels_overlapping(signal_date)</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>    scaler.fit(train.features)</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    ridge.fit(scaler.transform(train.features), train.forward_return)</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> ridge.predict(scaler.transform(features.at(signal_date)))</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>    eligible <span class="op">=</span> scores[price.at(signal_date) <span class="op">&gt;</span> moving_average_200]</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    targets <span class="op">=</span> inverse_volatility(top_ranked(eligible))</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    execute_at_next_close(targets, enforce_t_plus_one<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="fu"># 操作流程：从数据到交易记录</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 数据获取与冻结</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>历史实现从公开接口获取中国 ETF 日线，并用新浪/雅虎双源数据做诊断；工程规划中将 AKShare 作为中国市场数据入口。原始文件保留抓取来源和日期，处理后统一为复权收盘价、成交额和交易日索引。</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>目前宽行业数据覆盖 2015-08-04 至 2026-06-18。14 类细分行业共同样本从 2020-12-29 才开始。免费接口并不是严格的点时数据库，因此本报告不把“成功下载”视作数据质量已经解决。</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 投资标的域</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>宽行业基线：6 类代表 ETF；</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>基准：510300 沪深 300 ETF 与行业等权组合；</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>细分验证：14 只预定义行业代表 ETF；</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>不回填 ETF 成立前历史；</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>对高度重叠 ETF、短历史与低成交额进行审计。</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 标签、训练与走步</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>预测目标：未来 21 个交易日收益；</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>主窗口：滚动 8 年；稳健性窗口为滚动 5 年与扩展窗口；</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>调仓日：月末为冻结基线；</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>标签清理：信号日尚未结束的未来收益标签不得进入训练；</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>额外检验：只用 2022-12-30 前已完成标签拟合一次，2023 年后锁定系数。</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 中国交易规则与成本</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>信号使用交易日 (t) 收盘及以前的信息，成交发生在下一交易日收盘。交易审计共 1,810 行，检测到的 T+1 违规为 0。成本敏感性统一比较 0、15 和 30bp；当前主结果使用单边 15bp。</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. 结果与审计文件</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>每次运行输出日收益、净值、目标权重、交易日志、训练审计、IC、成本敏感性、组件拆解和稳健性表。报告末尾提供完整 CSV 下载，便于协作者复核数字而不依赖截图。</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="fu"># 主结果：已见走步区间表现较强</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="al">![原五因子 Ridge、量价扩展与沪深 300 ETF 的净值比较。区间为 2020-10-12 至 2026-06-18；该区间已经被研究者查看。](assets/figures/equity_curves.png)</span>{fig-alt="中国板块轮动策略、量价扩展和沪深300 ETF净值曲线"}</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 策略 <span class="pp">|</span> CAGR <span class="pp">|</span> 年化波动 <span class="pp">|</span> Sharpe <span class="pp">|</span> 最大回撤 <span class="pp">|</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---:|---:|---:|</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ridge 走步基线 <span class="pp">|</span> **20.06%** | 22.23% | **0.93** <span class="pp">|</span> -21.87% <span class="pp">|</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lasso 走步 <span class="pp">|</span> 9.75% <span class="pp">|</span> 16.77% <span class="pp">|</span> 0.64 <span class="pp">|</span> -19.65% <span class="pp">|</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 固定复合分数 <span class="pp">|</span> 16.49% <span class="pp">|</span> 22.40% <span class="pp">|</span> 0.79 <span class="pp">|</span> -26.98% <span class="pp">|</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 行业等权 <span class="pp">|</span> 6.75% <span class="pp">|</span> 17.47% <span class="pp">|</span> 0.46 <span class="pp">|</span> -26.04% <span class="pp">|</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 沪深 300 ETF <span class="pp">|</span> 3.09% <span class="pp">|</span> 18.09% <span class="pp">|</span> 0.26 <span class="pp">|</span> -42.16% <span class="pp">|</span></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>**解释。** 完整 Ridge 基线在已见区间的累计结果具有经济意义，但不同模型共享趋势过滤和组合规则，不能仅凭这张图判断机器学习预测贡献。</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="al">![各模型的历史回撤路径。](assets/figures/drawdowns.png)</span>{fig-alt="中国板块轮动模型回撤曲线"}</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="fu"># 机制拆解：200 日趋势过滤贡献最大</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="al">![仅排名、趋势过滤、反波动率、完整基线与量价扩展的净值路径。](assets/figures/component_ablation_equity.png)</span>{fig-alt="策略组件拆解净值曲线"}</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 组件 <span class="pp">|</span> CAGR <span class="pp">|</span> Sharpe <span class="pp">|</span> 最大回撤 <span class="pp">|</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---:|---:|</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 仅 Ridge 排名 <span class="pp">|</span> 4.72% <span class="pp">|</span> 0.33 <span class="pp">|</span> -36.51% <span class="pp">|</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 排名＋200 日趋势 <span class="pp">|</span> **20.33%** | 0.93 | **-21.62%** <span class="pp">|</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 排名＋反波动率 <span class="pp">|</span> 3.53% <span class="pp">|</span> 0.28 <span class="pp">|</span> -35.33% <span class="pp">|</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完整基线 <span class="pp">|</span> 20.06% <span class="pp">|</span> **0.93** <span class="pp">|</span> -21.87% <span class="pp">|</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完整基线＋量价 <span class="pp">|</span> 18.24% <span class="pp">|</span> 0.88 <span class="pp">|</span> -21.87% <span class="pp">|</span></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>**最重要的阶段发现。** 完整策略的优势主要由绝对趋势过滤产生，Ridge 排名本身较弱；反波动率更多承担配置与风险缩放。这使策略更适合被定义为“趋势约束下的行业相对排序”，而不是稳定的纯因子 Alpha。</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="fu"># 训练窗口：方向一致，强度并不稳定</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="al">![原五因子在 5 年、8 年和扩展训练窗口中的净值比较。](assets/figures/training_windows_equity.png)</span>{fig-alt="不同训练窗口净值曲线"}</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 训练方式 <span class="pp">|</span> CAGR <span class="pp">|</span> Sharpe <span class="pp">|</span> 最大回撤 <span class="pp">|</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---:|---:|</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 滚动 5 年 <span class="pp">|</span> 13.01% <span class="pp">|</span> 0.69 <span class="pp">|</span> -29.82% <span class="pp">|</span></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 滚动 8 年 <span class="pp">|</span> **20.06%** | **0.93** <span class="pp">|</span> -21.87% <span class="pp">|</span></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 扩展窗口 <span class="pp">|</span> 18.76% <span class="pp">|</span> 0.89 <span class="pp">|</span> **-21.87%** <span class="pp">|</span></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>三种训练方式均为正收益，但结果强度明显不同。8 年窗口不能仅因历史最优而被视为已验证最优；它应保持为冻结基线，在前瞻期与其他两个窗口并列监控。</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="fu"># 调仓频率：月频不是模型学出来的，但更匹配当前证据</span></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="al">![月频、10 日、周频、日频与事件触发方案，统一使用单边 15bp 成本。](assets/figures/frequency_equity_15bp.png)</span>{fig-alt="不同调仓频率净值曲线"}</span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 调仓方式 <span class="pp">|</span> CAGR <span class="pp">|</span> Sharpe <span class="pp">|</span> 最大回撤 <span class="pp">|</span> 年化总权重交易量 <span class="pp">|</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---:|---:|---:|</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 月频 <span class="pp">|</span> **20.06%** | **0.93** | **-21.87%** <span class="pp">|</span> 6.66 <span class="pp">|</span></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 日 <span class="pp">|</span> 14.52% <span class="pp">|</span> 0.72 <span class="pp">|</span> -27.42% <span class="pp">|</span> 10.76 <span class="pp">|</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 周频 <span class="pp">|</span> 19.26% <span class="pp">|</span> 0.91 <span class="pp">|</span> -24.35% <span class="pp">|</span> 16.74 <span class="pp">|</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 日频压力测试 <span class="pp">|</span> 13.91% <span class="pp">|</span> 0.70 <span class="pp">|</span> -24.68% <span class="pp">|</span> 37.87 <span class="pp">|</span></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 事件触发 <span class="pp">|</span> 14.11% <span class="pp">|</span> 0.64 <span class="pp">|</span> -43.92% <span class="pp">|</span> 12.61 <span class="pp">|</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>月频是人为预设的研究与交易约束，而非 Ridge 自动选择的周期。稳健性结果表明，提高刷新频率并未在全期成本后改善绩效；周频接近月频，但换手约为其 2.5 倍。因此没有充分依据将周频事后升级为主频率。</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="fu"># 成本：结论对 0–30bp 有一定韧性</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="al">![月频基线在 0、15 与 30bp 成本下的净值。](assets/figures/monthly_cost_equity.png)</span>{fig-alt="月频策略成本敏感性曲线"}</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>0bp：CAGR 21.26%；</span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>15bp：CAGR 20.06%；</span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>30bp：CAGR 18.87%。</span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>成本敏感性没有推翻月频结果，但该模型仍未包括所有真实冲击：停牌、涨跌停、尾盘流动性、跟踪误差和大额交易容量都可能使实际结果更弱。</span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="fu"># 2023 年固定起点：降低持续重训依赖，但仍是事后检验</span></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="al">![只使用 2022-12-30 前已结束标签拟合一次 Ridge，随后锁定系数。](assets/figures/fixed_origin_2023_equity.png)</span>{fig-alt="2023年固定起点检验净值"}</span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>原五因子固定模型在 2023-01-04 至 2026-06-18 的 CAGR 为 **21.66%**、Sharpe 为 **1.08**、最大回撤为 **-14.58%**。它支持“结果不完全依赖 2023 年后的持续重训”，但这段数据已经在研究过程中被查看，因此仍不能称为独立冻结样本。</span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="fu"># 量价扩展：尚未满足进入主策略的标准</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="al">![四种因子规格在主 8 年训练窗口下的净值。](assets/figures/factor_specs_equity.png)</span>{fig-alt="量价因子规格净值比较"}</span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>成交额加速度与量价确认在部分窗口改善了结果，但并未在滚动 5 年、滚动 8 年和扩展窗口中方向一致；8 年窗口中完整量价版本还把年化总权重交易量从 6.66 提高到 7.63。按照预注册标准，它们只能保留为状态依赖候选，不能进入当前主策略。</span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>查看不同训练方式下的因子规格图<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口](assets/figures/factor_specs_expanding_equity.png)</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="fu"># 市场状态与行业贡献：结果存在集中风险</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>按 510300 的 200 日均线与 63 日收益事后划分，完整基线在牛、熊、震荡状态的 Sharpe 分别约为 **0.75、0.92、1.29**，相对 510300 的年化日均超额换算均为正。但这是事后归因，不能解释为策略能够提前识别市场状态。</span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>行业贡献显示能源 ETF 贡献约 **47.96%** 的算法收益，超过预设 35% 警戒线。即使总净值较好，这一集中度也降低了“广泛行业轮动能力”的可信度。前瞻期需要同时监控行业贡献和权重集中，而不是只看组合收益。</span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="fu"># 细分行业验证：108 天不足以得出结论</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="al">![14 类细分行业版本的短样本净值。](assets/figures/fine_sector_equity.png)</span>{fig-alt="细分行业短样本验证净值"}</span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>14 类数据全部成功获取，但共同样本从 2020-12-29 才开始。经过 5 年训练后，评价窗口只有 2026 年的 108 个交易日：原五因子版本 Sharpe 为 -0.95，量价版本为 0.64。样本太短且已经被查看，这两个数字都不应被用于选择模型。</span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="fu"># 综合比较面板</span></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口、因子扩展、组件拆解、频率、成本与固定起点的统一比较。](assets/figures/comparison_dashboard.png)</span>{fig-alt="中国板块轮动全部预注册尝试比较面板"}</span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="fu"># 过拟合与结论边界</span></span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已经做的防护</span></span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>所有滚动特征只使用信号日及以前数据；</span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一交易日收盘执行并检查 T+1；</span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>清除尚未结束的重叠标签；</span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>比较 5 年、8 年与扩展训练窗口；</span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>同时报告组件、成本、频率、市场状态与细分行业；</span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>使用固定起点检验持续重训依赖；</span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>保留不改善或不复现的结果。</span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="fu">## 尚未解决的问题</span></span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>2023 年后区间不是未见样本；</span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>12 个规格的 PBO 约 0.69，继续筛选历史最优会加剧过拟合；</span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>能源贡献过度集中；</span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>细分行业样本长度不足；</span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据源不是严格的商业点时数据库；</span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前瞻冻结期尚未积累有效观察。</span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a>::: {.caution}</span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a>**对协作者的统一口径：** 当前策略已经完成“可运行、可审计、可拆解”的工程验证；历史结果值得继续研究，但不应描述为已经通过独立样本验证的稳定盈利策略。</span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a><span class="fu"># 示例交易流程</span></span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>以下为完整基线最初几次调仓。<span class="in">`signal_date`</span> 是生成目标权重的日期，<span class="in">`trade_date_at_close`</span> 是实际模拟成交日期。</span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 信号日 <span class="pp">|</span> 成交日 <span class="pp">|</span> ETF <span class="pp">|</span> 操作 <span class="pp">|</span> 原权重 <span class="pp">|</span> 目标权重 <span class="pp">|</span></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---:|---:|</span></span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 28.65% <span class="pp">|</span></span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sz159929 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 36.04% <span class="pp">|</span></span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-09-30 <span class="pp">|</span> 2020-10-09 <span class="pp">|</span> sh512330 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.31% <span class="pp">|</span></span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510170 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 0.00% <span class="pp">|</span> 35.46% <span class="pp">|</span></span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh510230 <span class="pp">|</span> 买入/增持 <span class="pp">|</span> 28.65% <span class="pp">|</span> 36.56% <span class="pp">|</span></span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sz159929 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 36.04% <span class="pp">|</span> 27.99% <span class="pp">|</span></span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2020-10-30 <span class="pp">|</span> 2020-11-02 <span class="pp">|</span> sh512330 <span class="pp">|</span> 卖出/减持 <span class="pp">|</span> 35.31% <span class="pp">|</span> 0.00% <span class="pp">|</span></span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">下载完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span>{.download-link}</span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a><span class="fu"># 当前交付与协作接口</span></span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已完成</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>中国 ETF 数据的双源获取与质量诊断；</span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>五因子 Ridge、Lasso 与固定复合分数基线；</span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>下一收盘、T+1、费用和逐笔交易审计；</span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>组件拆解、训练窗口、频率、成本、市场状态和固定起点检验；</span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>两个量价因子的增量测试；</span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>14 类细分行业数据与短样本验证；</span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>完整 CSV、图表和运行清单。</span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="fu">## 下一轮优先级</span></span>
+<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**停止扩张参数网格**，冻结五因子、8 年、月频作为跟踪基线；</span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>从 2026-07 起积累真正未见的前瞻区间；</span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>重点监控能源贡献、换手、成本和模型系数漂移；</span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>为细分行业等待更长评价窗口，不用 108 天结果选模型；</span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>将旧研究代码以新的实验插件迁入平台前，先做逐项人工审查。</span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="fu"># 完整图表库</span></span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>下列图表保留了探索过程，适合协作者核查不同分支。正文结论只引用其中通过相应口径检查的部分。</span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a>::: {.figure-gallery}</span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="al">![原始模型比较](assets/figures/original_models_equity.png)</span></span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="al">![训练窗口比较](assets/figures/training_windows_equity.png)</span></span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="al">![因子规格总比较](assets/figures/factor_specs_equity.png)</span></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 5 年因子规格](assets/figures/factor_specs_rolling_5y_equity.png)</span></span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a><span class="al">![滚动 8 年因子规格](assets/figures/factor_specs_rolling_8y_equity.png)</span></span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a><span class="al">![扩展窗口因子规格](assets/figures/factor_specs_expanding_equity.png)</span></span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a><span class="al">![组件拆解](assets/figures/component_ablation_equity.png)</span></span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a><span class="al">![调仓频率](assets/figures/frequency_equity_15bp.png)</span></span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="al">![成本敏感性](assets/figures/monthly_cost_equity.png)</span></span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="al">![固定起点](assets/figures/fixed_origin_2023_equity.png)</span></span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a><span class="al">![细分行业](assets/figures/fine_sector_equity.png)</span></span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a><span class="fu"># 可下载审计材料</span></span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">运行摘要 JSON</span><span class="co">](assets/tables/run_summary.json)</span></span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">主策略指标</span><span class="co">](assets/tables/metrics.csv)</span></span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">组件拆解</span><span class="co">](assets/tables/component_ablation.csv)</span></span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">训练窗口稳健性</span><span class="co">](assets/tables/training_window_robustness.csv)</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">调仓频率稳健性</span><span class="co">](assets/tables/frequency_robustness.csv)</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">量价因子增量检验</span><span class="co">](assets/tables/factor_incremental_tests.csv)</span></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">市场状态表现</span><span class="co">](assets/tables/regime_metrics.csv)</span></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">行业贡献</span><span class="co">](assets/tables/industry_contribution.csv)</span></span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">2023 固定起点</span><span class="co">](assets/tables/fixed_origin_2023_validation.csv)</span></span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">细分行业验证</span><span class="co">](assets/tables/fine_sector_validation.csv)</span></span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">系数稳定性</span><span class="co">](assets/tables/coefficient_stability.csv)</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">完整交易流水</span><span class="co">](assets/tables/baseline_trade_log.csv)</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>研究用途，不构成投资建议</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>数据截止 2026-06-18</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
